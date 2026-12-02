@@ -205,6 +205,13 @@ def main(dry=False):
     if not scheduled and not 1 <= day <= LAST:
         log(f"올릴 날 아님 ({day}일차)")
         return 0
+    # 깃허브 정기 실행은 몇 시간~하루 가까이 밀린다(11/25 0:19, 12/2 6:13 발행).
+    # 일차를 지정하지 않은 실행은 일본 시간 11:30~16:00 사이에만 올린다.
+    # 쇼츠(19~20시)와 겹치거나 새벽에 올라가는 걸 막는다. 급할 땐 DAY 를 지정해 손으로 돌린다.
+    now = datetime.datetime.now(JST)
+    if not os.environ.get("DAY") and not dry and not (datetime.time(11, 30) <= now.time() <= datetime.time(16, 0)):
+        log(f"발행 시간대(11:30~16:00) 밖이라 건너뜀 ({now:%H:%M})")
+        return 0
 
     names = sorted(n for n in os.listdir(os.path.join(HERE, "cards"))
                    if n.startswith(f"d{day:02d}_insta_") and n.endswith(".png"))

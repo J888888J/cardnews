@@ -55,6 +55,10 @@
 ## 인스타 — 자동
 
 깃허브가 매일 일본시간 12:30에 올린다. **맥을 꺼도 올라간다.**
+단, 깃허브 정기 실행은 몇 시간~하루씩 밀린다(11/25 0:19, 12/2 6:13에 올라감). 그래서
+publish.py 는 일차(DAY)를 지정하지 않으면 **일본시간 11:30~16:00에만** 올린다. 맥의
+launchd(`com.joo.cardnews.publish`, 12:30·14:00·15:30)가 schedule.json 을 보고 깃허브를 직접 깨운다
+(`~/.cardnews/publish_trigger.sh`). 시간대를 놓친 날은 `gh workflow run daily.yml -f day=N` 으로 손으로.
 
 ```
 github.com/J888888J/cardnews   공개 저장소
